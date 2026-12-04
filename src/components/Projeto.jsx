@@ -1,5 +1,3 @@
-import { testeApi } from "../data.js";
-
 export default function Projeto({ t }) {
   const p = t.projeto;
   return (
@@ -32,14 +30,6 @@ export default function Projeto({ t }) {
         </ol>
 
         <p>{p.testes}</p>
-
-        <details className="codigo">
-          <summary>{p.verTeste}</summary>
-          <p>{p.explicaTeste}</p>
-          <pre lang="pt-BR">
-            <code>{testeApi}</code>
-          </pre>
-        </details>
 
         <ul className="links-projeto">
           {p.links.map((l) => (

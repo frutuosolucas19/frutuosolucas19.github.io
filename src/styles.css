@@ -195,30 +195,6 @@ section h2 {
 .fluxo h3::before { content: counter(etapa) ". "; color: var(--celeste); }
 .fluxo p { color: var(--nevoa); font-size: 1.05rem; margin: 0; }
 
-.codigo { margin: 1.5rem 0 2rem; max-width: 65rem; }
-.codigo summary {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  min-height: 44px;
-  cursor: pointer;
-  font-weight: 700;
-  color: var(--celeste);
-}
-.codigo p { color: var(--nevoa); margin-top: .75rem; }
-.codigo pre {
-  margin: 0;
-  padding: 1.25rem 1.5rem;
-  overflow-x: auto;
-  background: #0F3556;
-  border-left: 6px solid var(--celeste);
-  border-radius: 0 12px 12px 0;
-  font-size: .9rem;
-  line-height: 1.55;
-  tab-size: 4;
-}
-.codigo code { font-family: "Atkinson Hyperlegible Mono", ui-monospace, Consolas, monospace; color: #E6F3FC; }
-
 .links-projeto { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-weight: 700; }
 
 /* Experiência */

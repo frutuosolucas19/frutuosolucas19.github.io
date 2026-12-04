@@ -2,46 +2,6 @@
 // Para atualizar o portfólio, edite só este arquivo, mantendo os dois idiomas iguais.
 
 const github = "https://github.com/frutuosolucas19";
-const repoApi = "https://github.com/frutuosolucas19/accessibility-report-api";
-
-// Quadro 19 do TCC, copiado como está (os comentários do código ficam em português)
-export const testeApi = String.raw`@Test
-void mediadorExcluiDenunciaForaDePendenteEClienteNaoUsaRotaDoMediador() {
-    String tokenDono = criarUsuarioELogar("excluir-admin-dono@teste.com");
-    String tokenMediador = criarMediadorELogar("excluir-admin-med@teste.com");
-    Long denunciaId = criarDenuncia(tokenDono);
-
-    // fora de Pendente, o autor nao exclui mais, mas o mediador sim (RN.13)
-    given()
-            .header("Authorization", "Bearer " + tokenMediador)
-            .contentType(ContentType.JSON)
-            .body("{\"status\":\"EM_ANALISE\",\"observacao\":\"Vistoria agendada\"}")
-            .when().patch("/admin/denuncias/" + denunciaId + "/status")
-            .then().statusCode(200);
-
-    given()
-            .header("Authorization", "Bearer " + tokenDono)
-            .when().delete("/denuncias/" + denunciaId)
-            .then().statusCode(400)
-            .body("mensagem",
-                    equalTo("Apenas denúncias pendentes podem ser excluídas."));
-
-    // cliente comum nao acessa a rota de exclusao do mediador
-    given()
-            .header("Authorization", "Bearer " + tokenDono)
-            .when().delete("/admin/denuncias/" + denunciaId)
-            .then().statusCode(403);
-
-    given()
-            .header("Authorization", "Bearer " + tokenMediador)
-            .when().delete("/admin/denuncias/" + denunciaId)
-            .then().statusCode(204);
-
-    given()
-            .header("Authorization", "Bearer " + tokenMediador)
-            .when().get("/denuncias/" + denunciaId)
-            .then().statusCode(404);
-}`;
 
 export const conteudo = {
   pt: {
@@ -93,12 +53,8 @@ export const conteudo = {
       ],
       testes:
         "Os testes automatizados da API executam 89,3% das linhas de código (1.846 de 2.067), medidos com JaCoCo. O app passou ainda por testes de aceitação escritos a partir dos casos de uso.",
-      verTeste: "Ver um dos testes da API",
-      explicaTeste:
-        'Este teste confere a regra de que só o mediador pode excluir uma denúncia que já saiu de "Pendente", e que um usuário comum não acessa a rota do mediador.',
       links: [
         { rotulo: "Ler o TCC completo no repositório da UDESC", url: "/tcc.html" },
-        { rotulo: "Ver o código da API no GitHub", url: repoApi },
       ],
     },
 
@@ -110,7 +66,7 @@ export const conteudo = {
           empresa: "NTT DATA",
           cargo: "Rising E.S. Software Engineer",
           texto:
-            "Fui consultor no projeto de atendimento do Banco Itaú, em Dynamics 365. Escrevi plugins de Dataverse em C#, integrei APIs internas do banco com mTLS, corrigi uma condição de corrida entre execuções simultâneas de plugin e reduzi os falsos positivos nos alertas do Datadog.",
+            "Fui consultor no Banco Itaú, no squad de Atendimento e Foundation, em Dynamics 365. Escrevi plugins de Dataverse em C#, integrei APIs internas do banco com mTLS, corrigi uma condição de corrida entre execuções simultâneas de plugin e reduzi os falsos positivos nos alertas do Datadog.",
         },
         {
           periodo: "2022 a 2025",
@@ -194,12 +150,8 @@ export const conteudo = {
       ],
       testes:
         "The API's automated tests run 89.3% of its lines of code (1,846 of 2,067), measured with JaCoCo. The app also went through acceptance tests written from the use cases.",
-      verTeste: "See one of the API tests",
-      explicaTeste:
-        'This test checks that only a mediator can delete a report once it is no longer "Pending", and that a regular user cannot reach the mediator\'s endpoint. The code comments are in Portuguese.',
       links: [
         { rotulo: "Read the full thesis (in Portuguese) on the UDESC repository", url: "/tcc.html" },
-        { rotulo: "See the API code on GitHub", url: repoApi },
       ],
     },
 
@@ -211,7 +163,7 @@ export const conteudo = {
           empresa: "NTT DATA",
           cargo: "Rising E.S. Software Engineer",
           texto:
-            "I was a consultant on Banco Itaú's customer service project in Dynamics 365. I wrote Dataverse plugins in C#, integrated the bank's internal APIs over mTLS, fixed a race condition between concurrent plugin executions and cut false positives in the project's Datadog alerts.",
+            "I was a consultant at Banco Itaú on the Atendimento and Foundation squad (customer service), working in Dynamics 365. I wrote Dataverse plugins in C#, integrated the bank's internal APIs over mTLS, fixed a race condition between concurrent plugin executions and cut false positives in the project's Datadog alerts.",
         },
         {
           periodo: "2022 to 2025",
