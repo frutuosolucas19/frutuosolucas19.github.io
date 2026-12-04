@@ -1,0 +1,285 @@
+/*
+  Identidade: azul-claro como cor principal.
+  Contraste conferido pela WCAG 2.2 (texto normal precisa de 4,5:1, elementos gráficos de 3:1):
+  tinta/céu 11,6 · azul/céu 5,7 · suave/céu 5,7 · tinta/papel 14,0 · azul/papel 6,8
+  branco/noite 14,5 · celeste/noite 8,6 · ponto/céu 3,9
+*/
+:root {
+  --ceu: #CDE9FB;       /* cor principal: fundo da abertura */
+  --papel: #F6FAFD;     /* fundo das seções */
+  --tinta: #0E2A43;     /* texto */
+  --azul: #0A5A99;      /* links e destaques sobre fundo claro */
+  --suave: #3D5A73;     /* texto secundário */
+  --ponto: #1B74B8;     /* pontos do braille */
+  --linha: #9CC9E8;     /* divisórias decorativas */
+  --noite: #0B2B47;     /* faixa do projeto */
+  --celeste: #8FD0F7;   /* destaques sobre a faixa escura */
+  --nevoa: #B9D7EC;     /* texto secundário sobre a faixa escura */
+  --largura: 72rem;
+  --fonte: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+
+p { margin: 0 0 1em; max-width: 65ch; }
+
+a {
+  color: var(--azul);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+a:hover { text-decoration-thickness: 4px; }
+
+/* Foco sempre visível e com contraste acima de 3:1 em qualquer fundo */
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  padding: .75rem 1.25rem;
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 700;
+  z-index: 10;
+}
+.pular:focus { top: 1rem; }
+
+.faixa { max-width: var(--largura); margin: 0 auto; padding: 0 1.5rem; }
+
+/* Abertura */
+.abertura {
+  background: var(--ceu);
+  padding: 1.25rem 0 clamp(3rem, 7vw, 5rem);
+}
+
+/* Troca de idioma: o botão ativo fica preenchido, o outro só com contorno */
+.idiomas {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-bottom: clamp(2rem, 6vw, 4.5rem);
+}
+.idiomas button {
+  min-height: 44px;
+  padding: .4rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tinta);
+  background: transparent;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.idiomas button:hover { background: var(--papel); }
+.idiomas button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+
+.abertura-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.nome {
+  font-weight: 800;
+  font-size: clamp(2.6rem, 7.5vw, 5.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.papel { margin-top: 1.25rem; line-height: 1.3; font-weight: 700; font-size: clamp(1.25rem, 2.4vw, 1.55rem); }
+.apresentacao { color: var(--suave); font-size: 1.2rem; }
+
+.contato {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+/* Alvos de toque com pelo menos 44px de altura */
+.contato a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem 1.1rem;
+  border: 2px solid var(--azul);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--papel);
+}
+.contato a:hover { background: #fff; border-width: 3px; padding: calc(.5rem - 1px) calc(1.1rem - 1px); }
+
+.assinatura { margin: 0; }
+.braille { display: block; width: 100%; height: auto; }
+.braille .ponto { fill: none; stroke: var(--linha); stroke-width: 1.5; }
+.braille .ponto.alto {
+  fill: var(--ponto);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: relevo .45s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+@keyframes relevo { from { transform: scale(0); } }
+.assinatura figcaption { margin-top: .9rem; color: var(--suave); font-size: 1rem; }
+
+/* Seções */
+section { padding: 4.5rem 0; }
+section h2 {
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+
+/* Projeto em destaque, em faixa escura */
+.projeto { background: var(--noite); color: #fff; }
+.projeto h2 { color: var(--celeste); margin-bottom: .5rem; }
+.projeto .sobre-titulo { line-height: 1.4; font-weight: 700; font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--nevoa); }
+.projeto a { color: var(--celeste); }
+.projeto :focus-visible { outline-color: var(--celeste); }
+
+.telas {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+}
+.telas figure { margin: 0; }
+.telas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 3px solid #23527A;
+}
+.telas figcaption { margin-top: .5rem; font-size: 1rem; color: var(--nevoa); }
+
+.fluxo {
+  list-style: none;
+  margin: 2.5rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  counter-reset: etapa;
+}
+.fluxo li {
+  counter-increment: etapa;
+  padding: 1.25rem 1.5rem 1.25rem 0;
+  border-top: 6px solid var(--celeste);
+}
+.fluxo li + li { padding-left: 1.5rem; border-left: 1px solid #2A5478; }
+.fluxo h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: .4rem; }
+.fluxo h3::before { content: counter(etapa) ". "; color: var(--celeste); }
+.fluxo p { color: var(--nevoa); font-size: 1.05rem; margin: 0; }
+
+.codigo { margin: 1.5rem 0 2rem; max-width: 65rem; }
+.codigo summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--celeste);
+}
+.codigo p { color: var(--nevoa); margin-top: .75rem; }
+.codigo pre {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  background: #0F3556;
+  border-left: 6px solid var(--celeste);
+  border-radius: 0 12px 12px 0;
+  font-size: .9rem;
+  line-height: 1.55;
+  tab-size: 4;
+}
+.codigo code { font-family: "Atkinson Hyperlegible Mono", ui-monospace, Consolas, monospace; color: #E6F3FC; }
+
+.links-projeto { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-weight: 700; }
+
+/* Experiência */
+.linha { list-style: none; margin: 0; padding: 0; }
+.linha > li {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+  border-top: 2px solid var(--tinta);
+}
+.periodo { font-weight: 800; font-size: 1.2rem; line-height: 1.3; color: var(--azul); }
+.linha h3 { font-size: 1.35rem; font-weight: 800; }
+.cargo { color: var(--suave); margin: .2rem 0 .75rem; }
+.degraus { list-style: none; margin: .75rem 0 0; padding: 0; }
+.degraus li { padding-left: 1.4rem; position: relative; }
+.degraus li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ponto);
+}
+
+/* Tecnologias */
+.grupos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.grupos h3 { font-size: 1.15rem; font-weight: 800; padding-bottom: .5rem; border-bottom: 3px solid var(--ceu); margin-bottom: .6rem; }
+.grupos ul { list-style: none; margin: 0; padding: 0; }
+.grupos li { padding: .15rem 0; }
+
+/* Formação */
+.formacao { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.formacao h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: .3rem; }
+.formacao p { margin: 0; color: var(--suave); }
+
+#tecnologias, #formacao { padding-top: 0; }
+
+footer { padding: 2.5rem 0 3rem; background: var(--ceu); }
+footer .faixa { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+footer p { margin: 0; }
+.braille-rodape { width: 4.5rem; }
+
+@media (max-width: 860px) {
+  .abertura-grade { grid-template-columns: 1fr; gap: 2rem; }
+  .assinatura { max-width: 22rem; }
+  .fluxo { grid-template-columns: 1fr; }
+  .fluxo li, .fluxo li + li { padding: 1rem 0; border-left: 0; }
+  .telas { grid-template-columns: repeat(3, 1fr); }
+  .grupos { grid-template-columns: repeat(2, 1fr); }
+  .formacao { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+@media (max-width: 560px) {
+  .linha > li { grid-template-columns: 1fr; gap: .25rem; }
+  .grupos { grid-template-columns: 1fr; }
+  .telas { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Quem pede menos movimento no sistema não vê a animação dos pontos */
+@media (prefers-reduced-motion: reduce) {
+  .braille .ponto.alto { animation: none; }
+}
