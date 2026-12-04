@@ -66,7 +66,7 @@ export const conteudo = {
           empresa: "NTT DATA",
           cargo: "Rising E.S. Software Engineer",
           texto:
-            "Fui consultor no Banco Itaú, no squad de Atendimento e Foundation, em Dynamics 365. Escrevi plugins de Dataverse em C#, integrei APIs internas do banco com mTLS, corrigi uma condição de corrida entre execuções simultâneas de plugin e reduzi os falsos positivos nos alertas do Datadog.",
+            "Sou consultor no Banco Itaú e, desde dezembro de 2026, estou no projeto de Consignados. Antes, no squad de Atendimento e Foundation, em Dynamics 365, refatorei todo o processo de CTIA e CTIR do Content Report, que chega por e-mail. Também escrevi plugins de Dataverse em C#, integrei APIs internas do banco com mTLS, corrigi uma condição de corrida entre execuções simultâneas de plugin e reduzi os falsos positivos nos alertas do Datadog.",
         },
         {
           periodo: "2022 a 2025",
@@ -163,7 +163,7 @@ export const conteudo = {
           empresa: "NTT DATA",
           cargo: "Rising E.S. Software Engineer",
           texto:
-            "I was a consultant at Banco Itaú on the Atendimento and Foundation squad (customer service), working in Dynamics 365. I wrote Dataverse plugins in C#, integrated the bank's internal APIs over mTLS, fixed a race condition between concurrent plugin executions and cut false positives in the project's Datadog alerts.",
+            "I'm a consultant at Banco Itaú, working on the Consignados (payroll loans) project since December 2026. Before that, on the Atendimento and Foundation squad (customer service, Dynamics 365), I refactored the whole CTIA and CTIR process for the Content Report, which arrives by email. I also wrote Dataverse plugins in C#, integrated the bank's internal APIs over mTLS, fixed a race condition between concurrent plugin executions and cut false positives in the project's Datadog alerts.",
         },
         {
           periodo: "2022 to 2025",
