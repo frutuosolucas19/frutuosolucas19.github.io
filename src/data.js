@@ -22,10 +22,9 @@ export const conteudo = {
     },
     braille: '"lucas", escrito em braille',
 
-    // Adicione LinkedIn e e-mail aqui, nos dois idiomas, por exemplo:
-    // { rotulo: "LinkedIn", url: "https://www.linkedin.com/in/seu-perfil" },
-    // { rotulo: "E-mail", url: "mailto:seu@email.com" },
+    // Para adicionar um e-mail: { rotulo: "E-mail", url: "mailto:seu@email.com" }, nos dois idiomas
     contatos: [
+      { rotulo: "LinkedIn", url: "https://www.linkedin.com/in/lucas-de-liz-frutuoso1999/" },
       { rotulo: "GitHub", url: github },
       { rotulo: "TCC completo", url: "/tcc.html" },
     ],
@@ -122,6 +121,7 @@ export const conteudo = {
     braille: '"lucas" written in braille',
 
     contatos: [
+      { rotulo: "LinkedIn", url: "https://www.linkedin.com/in/lucas-de-liz-frutuoso1999/" },
       { rotulo: "GitHub", url: github },
       { rotulo: "Capstone thesis (Portuguese)", url: "/tcc.html" },
     ],
